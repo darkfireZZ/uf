@@ -1,7 +1,8 @@
 use {
-    anyhow::{anyhow, Context},
+    anyhow::{anyhow, bail, Context},
     std::{
         fmt::{self, Display, Formatter},
+        fs,
         path::Path,
         process::Command,
         str,
@@ -21,6 +22,10 @@ impl MimeType {
     ///
     /// Fails if the MIME type cannot be determined.
     pub fn detect<P: AsRef<Path>>(file_path: P) -> anyhow::Result<Self> {
+        if !fs::exists(&file_path).context("Could not determine if file exists")? {
+            bail!("No such file");
+        }
+
         let output = Command::new("file")
             .arg("--brief")
             .arg("--dereference")
