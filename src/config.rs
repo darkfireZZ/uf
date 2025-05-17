@@ -1,6 +1,6 @@
 use {
     crate::MimeType,
-    anyhow::{anyhow, bail, Context},
+    anyhow::{Context, anyhow, bail},
     std::{
         env,
         ffi::{OsStr, OsString},
