@@ -2,7 +2,7 @@ use {
     anyhow::{Context, anyhow, bail},
     std::{
         fmt::{self, Display, Formatter},
-        fs,
+        fs, io,
         path::Path,
         process::Command,
         str,
@@ -32,7 +32,12 @@ impl MimeType {
             .arg("--mime-type")
             .arg(file_path.as_ref())
             .output()
-            .context("Failed to execute 'file' command")?;
+            .map_err(|err| match err.kind() {
+                io::ErrorKind::NotFound => {
+                    anyhow!("'file' command not found. Ensure that the 'file' program is installed on your system.")
+                }
+                _ => anyhow::Error::from(err).context("'file' command failed"),
+            })?;
 
         if output.status.success() {
             let mime_type =
