@@ -6,7 +6,7 @@
 It features:
 - An extremely simple and yet powerful configuration file format
 - A tiny codebase entirely written in safe Rust
-- No dependencies except for the Rust standard library and
+- No compile-time dependencies except for the Rust standard library and
   [anyhow](https://crates.io/crates/anyhow) for error handling
 
 ## Usage
@@ -48,6 +48,12 @@ following command:
 ```sh
 cargo install uf
 ```
+
+### Dependencies
+
+Ensure that the [`file`](https://www.darwinsys.com/file/) command is available
+on the system.
+It is required by `uf` to determine the MIME type of a file.
 
 ## License
 
