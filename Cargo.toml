@@ -4,7 +4,7 @@ version = "0.1.5"
 edition = "2024"
 license = "Unlicense"
 description = "Minimalistic file opener"
-repository = "https://codeberg.org/darkfire/uf"
+repository = "https://github.com/darkfireZZ/uf"
 categories = [ "command-line-utilities" ]
 keywords = [ "minimal", "cli", "file", "opener", "mime" ]
 
